@@ -1,0 +1,14 @@
+{
+  "name": "actualizacion-webs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A lightweight website change monitor",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
