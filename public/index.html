@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Actualización webs — Website change monitor</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Actualización webs home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6 17.5 12.5 24 26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 3.5a12.5 12.5 0 1 0 12.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-name">actualización<span>webs</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="live-indicator"><i></i> Monitor is live</span>
+          <a class="github-link" href="https://github.com/alonso-ca/actualizacion-webs" target="_blank" rel="noreferrer" aria-label="Project on GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.64 1.23 3.28.94.1-.73.4-1.23.71-1.51-2.5-.28-5.13-1.25-5.13-5.58 0-1.23.44-2.23 1.17-3.02-.12-.29-.51-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.69.11 2.98.73.79 1.17 1.79 1.17 3.02 0 4.34-2.64 5.3-5.15 5.58.41.36.77 1.04.77 2.1v3.11c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+          </a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE WEB, AT A GLANCE</div>
+            <h1>Know when<br>something <em>changes.</em></h1>
+            <p class="hero-description">Keep an eye on the pages that matter. We’ll tell you what’s new, what’s gone, and when it happened.</p>
+            <div class="hero-stats" aria-label="Monitor summary">
+              <div><strong id="stat-sites">0</strong><span>pages monitored</span></div>
+              <span class="stat-divider"></span>
+              <div><strong id="stat-checks">0</strong><span>checks completed</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-sun"></div>
+            <div class="art-card art-card-back"><span></span><i></i><i></i><i></i></div>
+            <div class="art-card art-card-front"><span class="art-check">↗</span><b>Page updated</b><small>Just now · 3 changes</small><div class="art-lines"><i></i><i></i><i></i></div></div>
+            <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✳</div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Website monitor">
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR WATCHLIST</div><h2>Monitored pages <span id="page-count" class="count-pill">0</span></h2></div>
+            <button id="check-all" class="button button-quiet" type="button" disabled><span class="refresh-icon">↻</span> Check all</button>
+          </div>
+          <form id="add-form" class="add-form">
+            <label class="sr-only" for="url-input">Website URL</label>
+            <span class="input-globe" aria-hidden="true">◎</span>
+            <input id="url-input" name="url" type="url" placeholder="Paste a website URL to keep an eye on…" autocomplete="url" required>
+            <button class="button button-primary" type="submit"><span>＋</span> Add website</button>
+          </form>
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+          <div class="monitor-layout">
+            <div class="site-column">
+              <div id="site-list" class="site-list" aria-live="polite"></div>
+              <div id="empty-state" class="empty-state">
+                <div class="empty-illustration"><span class="empty-ring"></span><span class="empty-star">✳</span><span class="empty-dot"></span></div>
+                <h3>Your watchlist starts here</h3>
+                <p>Add a public webpage above. We’ll capture a baseline, then show you exactly what changes.</p>
+              </div>
+            </div>
+            <aside id="detail-panel" class="detail-panel" aria-live="polite"></aside>
+          </div>
+        </section>
+      </main>
+      <footer><span>Made for the curious.</span><span>Checks run only when you ask · Your data stays on this device</span></footer>
+    </div>
+  </body>
+</html>
